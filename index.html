@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DeenPlay offers family-friendly Islamic learning games, quizzes, Arabic practice and memory challenges.">
+<title>DeenPlay — Play. Learn. Grow.</title>
+<style>
+:root{--green:#073f35;--green2:#0d5b49;--gold:#f3d58a;--cream:#fbf8ef;--ink:#17332d;--muted:#63756e;--card:#fff;--line:#e5e9e1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#073f35,#0c5c49);color:white;padding:22px max(20px,calc((100% - 1080px)/2));}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:850;font-size:1.55rem;color:var(--gold);letter-spacing:.3px}.nav a{color:#fff;text-decoration:none;margin-left:16px;font-size:.94rem}
+.hero{max-width:1080px;margin:auto;padding:54px 20px 48px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:0 0 16px}.hero p{color:#dce9e3;max-width:620px;font-size:1.1rem;line-height:1.6}
+.hero-art{font-size:6rem;text-align:center;background:#ffffff12;border:1px solid #ffffff25;border-radius:28px;padding:35px 12px}
+.btn{display:inline-block;border:0;border-radius:12px;background:var(--gold);color:#193b31;padding:12px 18px;font-weight:800;cursor:pointer;text-decoration:none}
+main{max-width:1080px;margin:auto;padding:30px 20px 65px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:10px 0 20px}
+h2{font-size:1.7rem;margin:0}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 7px 22px #1233220a}
+.game-icon{font-size:2.5rem}.card h3{margin:8px 0}.card p{color:var(--muted);min-height:48px;line-height:1.45}
+.play{background:var(--green);color:white;border:0;border-radius:10px;padding:10px 15px;font-weight:750;cursor:pointer}
+.panel{display:none;margin-top:24px}.panel.active{display:block}.panel .card{padding:24px}
+.question{font-size:1.2rem;font-weight:750;margin:15px 0}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.answer,.tile{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;cursor:pointer;text-align:left;font:inherit}
+.answer:hover,.tile:hover{border-color:var(--green2);background:#f3faf6}
+.feedback{font-weight:700;margin-top:14px;min-height:26px}.score{font-weight:800;color:var(--green2)}
+.letters{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.tile{font-size:1.6rem;min-width:54px;text-align:center}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.memory button{min-height:75px;font-size:1.8rem;text-align:center;background:#eff5ef}
+.notice{background:#fff8e6;border:1px solid #f1dfae;padding:14px;border-radius:12px;color:#5b4b24;margin:25px 0}
+.ad-slot{border:1px dashed #b8c6bd;border-radius:12px;padding:18px;text-align:center;color:#7a8982;font-size:.9rem;margin:24px 0;background:#ffffff80}
+footer{background:#092f28;color:#dce9e3;padding:30px 20px}footer .inner{max-width:1080px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--gold);margin-right:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{font-size:4rem;padding:20px}.grid{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.memory{grid-template-columns:repeat(3,1fr)}.nav a{margin-left:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <div class="brand">☾ DeenPlay</div>
+  <nav><a href="#games">Games</a><a href="#about">About</a><a href="#privacy">Privacy</a></nav>
+ </div>
+ <section class="hero">
+  <div><div style="color:var(--gold);font-weight:800;letter-spacing:2px">WELCOME TO DEENPLAY</div>
+   <h1>Play. Learn.<br><span style="color:var(--gold)">Grow.</span></h1>
+   <p>Enjoy simple, family-friendly games that make learning about Islam, Arabic letters and good character fun.</p>
+   <a class="btn" href="#games">Explore free games ↓</a>
+  </div>
+  <div class="hero-art" aria-hidden="true">🌙<br>🕌✨</div>
+ </section>
+</header>
+<main>
+ <div class="section-head" id="games"><div><h2>Choose a game</h2><div class="muted">Free to play right in your browser. No download needed.</div></div></div>
+ <div class="grid">
+  <article class="card"><div class="game-icon">📚</div><h3>Islamic Knowledge Quiz</h3><p>Test your knowledge with introductory questions about Islam.</p><button class="play" onclick="showGame('quiz')">Play quiz</button></article>
+  <article class="card"><div class="game-icon">🔤</div><h3>Arabic Letter Practice</h3><p>Recognise a few Arabic letters and practise their names.</p><button class="play" onclick="showGame('letters')">Start learning</button></article>
+  <article class="card"><div class="game-icon">🧠</div><h3>Islamic-Themed Memory</h3><p>Match pairs of friendly symbols and train your memory.</p><button class="play" onclick="showGame('memory')">Play memory</button></article>
+ </div>
+ <div class="ad-slot">Advertisement space — connect an approved AdSense ad unit here after your site is approved.</div>
+ <section class="panel" id="quiz"><div class="card"><h2>📚 Islamic Knowledge Quiz</h2><div class="muted">Beginner-friendly learning quiz</div><div id="qtext" class="question"></div><div id="answers" class="answers"></div><div id="qfeedback" class="feedback" aria-live="polite"></div><div class="score" id="qscore"></div><button class="play" onclick="nextQuestion()">Next question</button></div></section>
+ <section class="panel" id="letters"><div class="card"><h2>🔤 Arabic Letter Practice</h2><p>Tap the letter shown below. This practice is for recognising letter shapes and names.</p><div class="question" id="letterPrompt"></div><div class="letters" id="letterChoices"></div><div id="letterFeedback" class="feedback" aria-live="polite"></div><button class="play" onclick="newLetter()">New letter</button></div></section>
+ <section class="panel" id="memory"><div class="card"><h2>🧠 Memory Match</h2><p>Find all matching pairs. Moves: <b id="moves">0</b></p><div class="memory" id="memoryGrid"></div><div id="memoryFeedback" class="feedback" aria-live="polite"></div><button class="play" onclick="startMemory()">Restart game</button></div></section>
+ <div class="notice"><b>A note about religious accuracy:</b> These are introductory learning activities, not religious rulings. Please have Islamic educational content reviewed by a knowledgeable, trusted reviewer before publishing more questions.</div>
+ <section id="about" class="card" style="margin-top:24px"><h2>About DeenPlay</h2><p>DeenPlay is a small educational gaming project designed to make basic Islamic learning and Arabic letter recognition approachable for families. Our aim is respectful, useful and age-appropriate entertainment.</p><p class="muted">Project owner: replace this line with your business or publisher details before applying for advertising.</p></section>
+ <section id="privacy" class="card" style="margin-top:18px"><h2>Privacy Policy</h2><p>DeenPlay's starter version does not ask players to create accounts or submit personal information. If analytics or advertising services are added later, this policy must be updated to explain what data those services collect, how cookies or similar technologies are used, and how visitors can manage their choices.</p><p>Parents and guardians should supervise children's use of online services. Contact: <b>[add your contact email]</b>.</p><p class="muted">This is a starter template, not legal advice. Update it to match the services and laws applicable to your website before launch.</p></section>
+ <section class="card" style="margin-top:18px"><h2>Contact</h2><p>Questions or feedback? Add a working publisher email here: <b>[your email address]</b>.</p></section>
+</main>
+<footer><div class="inner"><div><b style="color:var(--gold)">☾ DeenPlay</b><div>Play. Learn. Grow.</div></div><div><a href="#games">Games</a><a href="#about">About</a><a href="#privacy">Privacy</a></div><div>© <span id="year"></span> DeenPlay</div></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+function showGame(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});if(id==='quiz'&&qIndex===0)renderQuestion();if(id==='letters')newLetter();if(id==='memory'&&!memoryStarted)startMemory();}
+const questions=[
+ {q:"How many pillars of Islam are there?",a:["Three","Five","Six","Seven"],c:1,e:"There are five pillars of Islam."},
+ {q:"What is the name of the holy book of Islam?",a:["The Qur’an","The Torah","The Psalms","The Gospel"],c:0,e:"The Qur’an is the holy book of Islam."},
+ {q:"What is the Arabic name for the month of fasting?",a:["Shawwal","Rajab","Ramadan","Safar"],c:2,e:"Ramadan is the month in which Muslims fast."},
+ {q:"Which direction do Muslims face when praying?",a:["North","The Qiblah (towards the Ka'bah)","East","Any direction"],c:1,e:"Muslims face the Qiblah towards the Ka'bah in Makkah."},
+ {q:"What is the greeting commonly used by Muslims?",a:["Bonjour","Shalom","As-salamu alaykum","Hola"],c:2,e:"As-salamu alaykum means peace be upon you."}
+];
+let qIndex=0,qPoints=0,qAnswered=false;
+function renderQuestion(){let q=questions[qIndex%questions.length];qAnswered=false;document.getElementById('qtext').textContent=(qIndex+1)+". "+q.q;document.getElementById('answers').innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>{if(qAnswered)return;qAnswered=true;let ok=i===q.c;if(ok)qPoints++;document.getElementById('qfeedback').textContent=(ok?'Correct! ':'Not quite. ')+q.e;document.getElementById('qscore').textContent='Score: '+qPoints+' / '+(qIndex+1);};document.getElementById('answers').appendChild(b);});document.getElementById('qfeedback').textContent='';}
+function nextQuestion(){qIndex++;renderQuestion();}
+const letters=[["ا","Alif"],["ب","Baa"],["ت","Taa"],["ث","Thaa"],["ج","Jeem"],["ح","Haa"],["خ","Khaa"],["د","Daal"]];
+function newLetter(){let target=letters[Math.floor(Math.random()*letters.length)];document.getElementById('letterPrompt').textContent="Find: "+target[1];let opts=[target];while(opts.length<4){let x=letters[Math.floor(Math.random()*letters.length)];if(!opts.includes(x))opts.push(x);}opts.sort(()=>Math.random()-.5);let el=document.getElementById('letterChoices');el.innerHTML='';opts.forEach(x=>{let b=document.createElement('button');b.className='tile';b.textContent=x[0];b.onclick=()=>document.getElementById('letterFeedback').textContent=x===target?'Well done! '+target[0]+' is '+target[1]+'.':'Try again — look for '+target[1]+'.';el.appendChild(b);});document.getElementById('letterFeedback').textContent='';}
+let memoryStarted=false,matches=0,moves=0,first=null,lock=false;
+function startMemory(){memoryStarted=true;matches=0;moves=0;first=null;lock=false;document.getElementById('moves').textContent=moves;document.getElementById('memoryFeedback').textContent='';let symbols=['🌙','🕌','⭐','📿','🌙','🕌','⭐','📿'].sort(()=>Math.random()-.5);let grid=document.getElementById('memoryGrid');grid.innerHTML='';symbols.forEach((s,i)=>{let b=document.createElement('button');b.className='tile';b.textContent='?';b.dataset.symbol=s;b.dataset.index=i;b.onclick=()=>flip(b);grid.appendChild(b);});}
+function flip(b){if(lock||b.dataset.done==='1'||b===first)return;b.textContent=b.dataset.symbol;if(!first){first=b;return;}moves++;document.getElementById('moves').textContent=moves;if(first.dataset.symbol===b.dataset.symbol){first.dataset.done='1';b.dataset.done='1';first=null;matches++;if(matches===4)document.getElementById('memoryFeedback').textContent='Great job! You found every pair in '+moves+' moves.';}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent='?';b.textContent='?';lock=false;},700);}}
+</script>
+</body></html>
